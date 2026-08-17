@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>김민수 | 디지털 명함</title>
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --bg-gradient: linear-gradient(160deg, #ffffff 0%, #eaf1fd 55%, #dbe8fb 100%);
+    --card-bg: #ffffff;
+    --text-primary: #1a1a1a;
+    --text-secondary: #55596b;
+    --text-tertiary: #8a8fa3;
+    --accent: #4f46e5;
+    --accent-soft: #eef0ff;
+    --border: #e6e7ee;
+    --shadow: 0 25px 60px -12px rgba(31, 35, 62, 0.18), 0 8px 24px rgba(31, 35, 62, 0.08);
+    --avatar-bg: linear-gradient(135deg, #6366f1, #8b5cf6);
+    --btn-bg: #f7f7fb;
+    --btn-hover: #eceefc;
+  }
+
+  [data-theme="dark"] {
+    --bg: #14151f;
+    --bg-gradient: linear-gradient(160deg, #1b2340 0%, #10131f 55%, #000000 100%);
+    --card-bg: #1c1e2b;
+    --text-primary: #f2f3f8;
+    --text-secondary: #b3b6c8;
+    --text-tertiary: #7d8099;
+    --accent: #818cf8;
+    --accent-soft: #262a45;
+    --border: #2b2e42;
+    --shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.6), 0 8px 24px rgba(0, 0, 0, 0.35);
+    --avatar-bg: linear-gradient(135deg, #6366f1, #a855f7);
+    --btn-bg: #232538;
+    --btn-hover: #2b2e45;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo",
+                 "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+    transition: background 0.4s ease, color 0.3s ease;
+  }
+
+  .card {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    padding: 40px 32px 32px;
+    text-align: center;
+    transition: background 0.3s ease, border-color 0.3s ease;
+  }
+
+  .theme-toggle {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--btn-bg);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .theme-toggle:hover { background: var(--btn-hover); }
+  .theme-toggle:active { transform: scale(0.92); }
+
+  .avatar {
+    width: 104px;
+    height: 104px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: var(--avatar-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+    user-select: none;
+  }
+
+  .name {
+    margin: 0 0 4px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .title {
+    margin: 0 0 14px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .bio {
+    margin: 0 0 22px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    padding: 0 4px;
+  }
+
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+    text-align: left;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--btn-bg);
+    font-size: 13.5px;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+  .contact-item:hover { background: var(--btn-hover); }
+
+  .contact-item .icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--accent);
+  }
+
+  .contact-item .meta {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .contact-item .label {
+    font-size: 10.5px;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .contact-item .value {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .social-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .social-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--btn-bg);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: background 0.25s ease, transform 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .social-btn:hover,
+  .social-btn:focus-visible {
+    background: var(--accent);
+    color: #fff;
+    transform: translateY(-3px) scale(1.12);
+    box-shadow: 0 10px 20px -6px rgba(99, 102, 241, 0.55);
+  }
+  .social-btn:active {
+    transform: translateY(-1px) scale(1.05);
+  }
+  .social-btn svg { width: 20px; height: 20px; }
+
+  .location {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .location .icon { width: 14px; height: 14px; }
+
+  @media (max-width: 400px) {
+    .card { padding: 32px 20px 24px; border-radius: 20px; }
+    .avatar { width: 88px; height: 88px; font-size: 30px; }
+    .name { font-size: 21px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <button class="theme-toggle" id="themeToggle" aria-label="다크/라이트 모드 전환" title="다크/라이트 모드 전환">🌙</button>
+
+  <div class="avatar" id="avatar">김민</div>
+
+  <h1 class="name">김민수</h1>
+  <p class="title">마케팅 매니저 · 스타트업 허브</p>
+  <p class="bio">5년차 B2B 마케터. 콘텐츠 마케팅과 그로스 해킹을 좋아합니다.<br>커피와 자동화 도구를 사랑합니다.</p>
+
+  <div class="contact-list">
+    <a class="contact-item" href="mailto:minsu@example.com">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path></svg>
+      <span class="meta"><span class="label">Email</span><span class="value">minsu@example.com</span></span>
+    </a>
+    <a class="contact-item" href="tel:010-1234-5678">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.81.35 1.6.68 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.74-1.25a2 2 0 0 1 2.11-.45c.74.33 1.53.56 2.34.68A2 2 0 0 1 22 16.92z"></path></svg>
+      <span class="meta"><span class="label">Phone</span><span class="value">010-1234-5678</span></span>
+    </a>
+  </div>
+
+  <div class="social-row">
+    <a class="social-btn" href="https://linkedin.com/in/minsu-kim" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.44-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"></path></svg>
+    </a>
+    <a class="social-btn" href="https://github.com/minsu-dev" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.21-3.37-1.21-.46-1.19-1.11-1.51-1.11-1.51-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.05 0-1.12.39-2.03 1.03-2.74-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 2.5-.35c.85 0 1.7.12 2.5.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.71 1.03 1.62 1.03 2.74 0 3.92-2.34 4.78-4.57 5.04.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"></path></svg>
+    </a>
+    <a class="social-btn" href="https://minsu.dev" target="_blank" rel="noopener" aria-label="Blog" title="Blog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+    </a>
+  </div>
+
+  <p class="location">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+    서울, 대한민국
+  </p>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const toggleBtn = document.getElementById('themeToggle');
+
+  function applyTheme(theme) {
+    if (theme === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      toggleBtn.textContent = '☀️';
+    } else {
+      root.removeAttribute('data-theme');
+      toggleBtn.textContent = '🌙';
+    }
+  }
+
+  const saved = localStorage.getItem('theme');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+
+  toggleBtn.addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    const next = isDark ? 'light' : 'dark';
+    applyTheme(next);
+    localStorage.setItem('theme', next);
+  });
+</script>
+
+</body>
+</html>
